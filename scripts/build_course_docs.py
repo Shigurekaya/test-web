@@ -19,7 +19,7 @@ SOURCE_DIR = ROOT / "docs" / "course"
 OUTPUT_DIR = ROOT / "deliverables"
 PROJECT_NAME = "智慧企业知识财富库系统"
 COURSE_NAME = "软件工程课程大作业"
-DOC_DATE = "2026-10-31"
+DOC_DATE = "2026-11-30"
 AUTHOR = "项目负责人（本人）"
 
 DOCUMENTS = [
@@ -31,6 +31,8 @@ DOCUMENTS = [
     ("06-项目总结.md", "项目总结", "V1.0"),
     ("07-个人项目小结与考核材料.md", "个人项目小结与考核材料", "V1.0"),
     ("08-REST-API接口设计说明书.md", "REST API 接口设计说明书", "V1.0"),
+    ("09-个人分工、开发计划与测试计划.md", "个人分工、开发计划与测试计划", "V1.0"),
+    ("10-最终提交清单与自查表.md", "最终提交清单与自查表", "V1.0"),
 ]
 
 BODY_FONT = "宋体"
@@ -380,6 +382,10 @@ def add_table(doc: Document, rows: list[list[str]]):
             if row_index == 0:
                 shade_cell(cell, "E6F6F2")
     repeat_table_header(table.rows[0])
+    for row in table.rows:
+        tr_pr = row._tr.get_or_add_trPr()
+        cant_split = OxmlElement("w:cantSplit")
+        tr_pr.append(cant_split)
     doc.add_paragraph().paragraph_format.space_after = Pt(1)
 
 

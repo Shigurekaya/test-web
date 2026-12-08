@@ -367,7 +367,7 @@ def build_local_answer(question: str, hits: list[dict[str, Any]]) -> str:
         )
         lines.append("")
     lines.append(
-        "说明：本回答由本地检索与摘要拼接生成，未接入大模型；"
+        "说明：本回答由本地检索与摘要拼接生成；"
         "每条结论都可按上方来源文档逐条核对。"
     )
     return "\n".join(lines)

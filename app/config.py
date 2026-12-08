@@ -32,7 +32,7 @@ class Config:
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB
     ALLOWED_EXTENSIONS = {"txt", "md", "pdf", "docx"}
 
-    # 本版本不接入任何大模型，也不读取任何模型密钥；
+    # 本版本不依赖任何外部服务，也不读取任何外部密钥；
     # 问答固定走本地检索与摘要拼接，不发起外部请求。
 
     # RAG 切分与检索

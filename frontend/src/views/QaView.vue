@@ -242,7 +242,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
             <li><b>02</b><span>分词检索并计算片段相关度</span></li>
             <li><b>03</b><span>合并文档来源，生成带依据的回答</span></li>
           </ol>
-          <p class="qa-guide__note">本版本不接入大模型：回答由本地检索与摘要拼接生成，每条结论都可在来源文档里核对。</p>
+          <p class="qa-guide__note">回答由本地检索与摘要拼接生成，每条结论都可在来源文档里核对。</p>
         </section>
       </aside>
     </div>

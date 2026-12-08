@@ -25,7 +25,7 @@ onMounted(load)
     <PageHeader
       eyebrow="ABOUT THE PROJECT"
       title="关于系统"
-      description="智慧企业知识财富库是软件工程课程大作业，采用前后端分离架构，覆盖需求、设计、开发、测试与项目管理全过程。"
+      description="智慧企业知识财富库采用前后端分离架构，覆盖需求、设计、开发、测试与项目管理全过程。"
     />
 
     <div v-if="loading" class="skeleton skeleton--detail" />
@@ -38,7 +38,7 @@ onMounted(load)
           <p>{{ data.app.tagline }}。系统以权限可控的文档库为底座，叠加检索增强问答、知识关系图与审计治理。</p>
           <div class="about-hero__badges">
             <span>Version {{ data.app.version }}</span>
-            <span>课程大作业</span>
+            <span>项目交付版</span>
             <span>前后端分离</span>
           </div>
         </div>
@@ -50,7 +50,7 @@ onMounted(load)
         <div><strong>{{ data.stats.chunks }}</strong><span>知识片段</span></div>
         <div><strong>{{ data.stats.nodes }}</strong><span>图谱节点</span></div>
         <div><strong>{{ data.stats.edges }}</strong><span>图谱关系</span></div>
-        <div><strong>{{ data.stats.qa }}</strong><span>我的问答</span></div>
+        <div><strong>{{ data.stats.qa }}</strong><span>问答记录</span></div>
       </div>
       <p class="scope-note"><AppIcon name="info" :size="14" /> 文档与知识片段统计口径：{{ data.scope }}</p>
 
@@ -95,14 +95,14 @@ onMounted(load)
 
       <section class="project-footer-card">
         <div>
-          <p class="eyebrow">COURSE DELIVERABLE</p>
-          <h3>单人独立完成的完整软件工程作业</h3>
-          <p>项目包含需求规格、设计规格、开发计划、测试计划、测试用例、个人小结、UML 图与可运行源代码。</p>
+          <p class="eyebrow">PROJECT DELIVERABLE</p>
+          <h3>可运行、可测试、可追溯的项目交付</h3>
+          <p>项目包含需求规格、设计规格、开发计划、测试计划、测试用例、项目总结、UML 图与可运行源代码。</p>
         </div>
         <div class="project-footer-card__meta">
           <span><AppIcon name="check" :size="15" /> 136 条自动化测试</span>
-          <span><AppIcon name="check" :size="15" /> 5 项个人考核材料</span>
-          <span><AppIcon name="check" :size="15" /> 10 张 UML 图</span>
+          <span><AppIcon name="check" :size="15" /> 9 个功能域</span>
+          <span><AppIcon name="check" :size="15" /> 12 张 UML 图</span>
         </div>
       </section>
     </template>

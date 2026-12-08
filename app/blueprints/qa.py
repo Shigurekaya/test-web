@@ -41,7 +41,6 @@ def ask_page():
         result_sources=group_hits_by_document(result["hits"]) if result else [],
         question=question,
         history=history,
-        llm_enabled=bool(current_app.config.get("OPENAI_API_KEY")),
         suggestions=suggestions_for(current_user),
     )
 

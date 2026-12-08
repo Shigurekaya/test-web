@@ -10,11 +10,14 @@ node "应用主机 (Windows)" {
   folder "uploads/" as UP
 }
 
-cloud "可选大模型服务\nOpenAI兼容API" as LLM
-
 Browser --> App : HTTP :5000
 Script --> App : 拉起进程
 App --> DB : SQLAlchemy
 App --> UP : 附件预留
-App --> LLM : 可选 Chat Completions
+
+note bottom of App
+  问答固定本地检索摘要，
+  不发起任何外部请求，
+  无外部服务依赖。
+end note
 @enduml

@@ -1,4 +1,4 @@
-"""文档切分、关键词提取、检索与问答（轻量 RAG）。"""
+"""文档切分、关键词提取、检索与问答（本地轻量 RAG，不接入外部模型）。"""
 
 from __future__ import annotations
 
@@ -6,14 +6,26 @@ import json
 import re
 from typing import Any
 
-import jieba
-import jieba.analyse
-
 from app.extensions import db
 from app.models import Document, KnowledgeChunk, QAHistory
 from app.utils import auto_summary
 
 _DOMAIN_LOADED = False
+
+
+_JIEBA = None
+_JIEBA_ANALYSE = None
+
+
+def _jieba():
+    """惰性加载 jieba：首次分词时才构建词典，缩短启动时间。"""
+    global _JIEBA, _JIEBA_ANALYSE
+    if _JIEBA is None:
+        import jieba as _j
+        import jieba.analyse as _a
+
+        _JIEBA, _JIEBA_ANALYSE = _j, _a
+    return _JIEBA, _JIEBA_ANALYSE
 
 
 def chunk_text(text: str, chunk_size: int = 400, overlap: int = 50) -> list[str]:
@@ -44,7 +56,8 @@ def chunk_text(text: str, chunk_size: int = 400, overlap: int = 50) -> list[str]
 
 
 def extract_keywords(text: str, top_k: int = 8) -> str:
-    tags = jieba.analyse.extract_tags(text or "", topK=top_k)
+    _j, _analyse = _jieba()
+    tags = _analyse.extract_tags(text or "", topK=top_k)
     return ",".join(tags)
 
 
@@ -85,7 +98,8 @@ def _ensure_domain_words() -> None:
         return
     words = [w for group in DOMAIN_WORDS for w in group.split() if len(w) > 1]
     for word in words:
-        jieba.add_word(word, freq=200_000)
+        _j, _ = _jieba()
+        _j.add_word(word, freq=200_000)
     _DOMAIN_LOADED = True
 
 
@@ -115,7 +129,8 @@ def _tokenize(text: str) -> set[str]:
         return set()
     _ensure_domain_words()
     lower = text.lower()
-    tokens = {t.strip().lower() for t in jieba.lcut(lower) if len(t.strip()) > 1}
+    _j, _ = _jieba()
+    tokens = {t.strip().lower() for t in _j.lcut(lower) if len(t.strip()) > 1}
     if not tokens:
         tokens = _cjk_bigrams(lower)
     return tokens
@@ -351,7 +366,10 @@ def build_local_answer(question: str, hits: list[dict[str, Any]]) -> str:
             f"   （来源文档 #{h['document_id']}，相关部门：{h['department']}，相关度 {h['score']}）"
         )
         lines.append("")
-    lines.append("说明：当前为本地检索摘要模式。配置 OPENAI_API_KEY 后可启用大模型生成式回答。")
+    lines.append(
+        "说明：本回答由本地检索与摘要拼接生成，未接入大模型；"
+        "每条结论都可按上方来源文档逐条核对。"
+    )
     return "\n".join(lines)
 
 
@@ -361,64 +379,19 @@ def _cfg(config, key: str, default=""):
     return getattr(config, key, default)
 
 
-def call_llm_answer(question: str, hits: list[dict[str, Any]], config) -> str | None:
-    api_key = _cfg(config, "OPENAI_API_KEY", "") or ""
-    if not api_key or not hits:
-        return None
-    try:
-        from urllib import request
+def build_answer(question: str, hits: list[dict[str, Any]], config) -> tuple[str, str]:
+    """生成回答，返回 (回答正文, 模式)。
 
-        context = "\n\n".join(f"[文档:{h['title']}]\n{h['content']}" for h in hits)
-        payload = {
-            "model": _cfg(config, "OPENAI_MODEL", "gpt-4o-mini"),
-            "messages": [
-                {
-                    "role": "system",
-                    "content": (
-                        "你是企业知识库助手。只能依据给定资料回答，"
-                        "若资料不足请明确说明。回答简洁，并指出依据的文档标题。"
-                    ),
-                },
-                {
-                    "role": "user",
-                    "content": f"问题：{question}\n\n参考资料：\n{context}",
-                },
-            ],
-            "temperature": 0.2,
-        }
-        body = json.dumps(payload).encode("utf-8")
-        base = _cfg(config, "OPENAI_BASE_URL", "https://api.openai.com/v1")
-        url = str(base).rstrip("/") + "/chat/completions"
-        req = request.Request(
-            url,
-            data=body,
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {api_key}",
-            },
-            method="POST",
-        )
-        with request.urlopen(req, timeout=60) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        return data["choices"][0]["message"]["content"].strip()
-    except Exception as exc:  # noqa: BLE001
-        return f"（大模型调用失败，已回退本地摘要）错误：{exc}\n\n" + build_local_answer(
-            question, hits
-        )
+    当前版本固定为**本地检索摘要**：按权限过滤后的命中片段拼接带来源的回答，
+    不调用任何外部模型，不读取任何模型密钥，也不发起外部请求。
+    每条结论都可按来源文档逐条核对；无命中时明确说明依据不足。
+    """
+    return build_local_answer(question, hits), "local"
 
 
 def ask(question: str, user, config) -> dict[str, Any]:
     hits = retrieve(question, user, top_k=int(_cfg(config, "TOP_K", 5) or 5))
-    llm_answer = call_llm_answer(question, hits, config)
-    if llm_answer and not llm_answer.startswith("（大模型调用失败"):
-        answer = llm_answer
-        mode = "llm"
-    elif llm_answer:
-        answer = llm_answer
-        mode = "local"
-    else:
-        answer = build_local_answer(question, hits)
-        mode = "local"
+    answer, mode = build_answer(question, hits, config)
 
     sources = json.dumps(
         [{"document_id": h["document_id"], "title": h["title"], "score": h["score"]} for h in hits],

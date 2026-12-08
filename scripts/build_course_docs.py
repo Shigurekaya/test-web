@@ -18,9 +18,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE_DIR = ROOT / "docs" / "course"
 OUTPUT_DIR = ROOT / "deliverables"
 PROJECT_NAME = "智慧企业知识财富库系统"
-COURSE_NAME = "软件工程课程大作业"
-DOC_DATE = "2026-11-30"
-AUTHOR = "项目负责人（本人）"
+COURSE_NAME = "可运行实践项目"
+DOC_DATE = "2026-12-06"
+AUTHOR = "项目组"
 
 DOCUMENTS = [
     ("01-项目开发计划.md", "项目开发计划", "V1.0"),
@@ -221,13 +221,9 @@ def add_header_footer(doc: Document, title: str):
 
 
 def add_cover(doc: Document, title: str, version: str = "V1.0"):
+    # Cover starts with the project name; do not print COURSE_NAME as a kicker.
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(70)
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = p.add_run(COURSE_NAME)
-    set_run_font(run, HEADING_FONT, 13, bold=True, color=ACCENT)
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(46)
+    p.paragraph_format.space_before = Pt(110)
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = p.add_run(PROJECT_NAME)
     set_run_font(run, HEADING_FONT, 22, bold=True, color="5E6B80")
@@ -245,10 +241,10 @@ def add_cover(doc: Document, title: str, version: str = "V1.0"):
     info.alignment = WD_TABLE_ALIGNMENT.CENTER
     info.autofit = False
     info_data = [
-        ("课程名称", COURSE_NAME),
+        ("项目类型", COURSE_NAME),
         ("项目版本", "V2.0"),
-        ("项目组织形式", "单人独立项目组"),
-        ("编制人", AUTHOR),
+        ("项目组织形式", "项目组"),
+        ("编制", AUTHOR),
         ("编制日期", DOC_DATE),
     ]
     for index, (key, value) in enumerate(info_data):
@@ -266,7 +262,7 @@ def add_cover(doc: Document, title: str, version: str = "V1.0"):
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(68)
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    add_inline(p, "课程设计项目 · 演示数据均为虚构", size=9, color="95A0B2")
+    add_inline(p, "演示验证项目 · 演示数据均为虚构", size=9, color="95A0B2")
     doc.add_page_break()
 
 
@@ -522,8 +518,8 @@ def build_document(title: str, version: str, markdown: str, md_path: Path) -> Do
     props.title = f"{PROJECT_NAME} - {title}"
     props.subject = COURSE_NAME
     props.author = AUTHOR
-    props.keywords = "软件工程, 课程大作业, Vue, Flask, RAG, 知识图谱"
-    props.comments = "V2.0 课程作业交付文档"
+    props.keywords = "软件工程, 完整项目, Vue, Flask, RAG, 知识图谱"
+    props.comments = "V2.0 项目交付文档"
     return doc
 
 
@@ -542,13 +538,15 @@ def build_all():
         print(f"built {output.name}")
 
     build_combined()
+    outputs = sorted(OUTPUT_DIR.glob("*.docx"))
+    update_toc_fields(outputs)
 
 
 def build_combined():
     combined = Document()
     style_document(combined)
-    add_header_footer(combined, "课程大作业完整报告")
-    add_cover(combined, "课程大作业完整报告", "V1.0")
+    add_header_footer(combined, "项目完整报告")
+    add_cover(combined, "项目完整报告", "V1.0")
     add_toc(combined)
     for index, (filename, title, _) in enumerate(DOCUMENTS):
         path = SOURCE_DIR / filename
@@ -561,14 +559,74 @@ def build_combined():
         add_inline(p, f"第{index + 1}部分  {title}", size=18, bold=True)
         add_markdown(combined, markdown, path, normalize_chapter_heading=True)
     props = combined.core_properties
-    props.title = f"{PROJECT_NAME} - 课程大作业完整报告"
+    props.title = f"{PROJECT_NAME} - 项目完整报告"
     props.subject = COURSE_NAME
     props.author = AUTHOR
-    props.keywords = "软件工程, 课程大作业, 完整报告, Vue, Flask"
-    props.comments = "包含开发计划、需求、设计、测试、总结、个人考核材料与 API 文档"
-    output = OUTPUT_DIR / f"{PROJECT_NAME}-课程大作业完整报告.docx"
+    props.keywords = "软件工程, 完整项目, 完整报告, Vue, Flask"
+    props.comments = "包含开发计划、需求、设计、测试、总结、配套材料与 API 文档"
+    output = OUTPUT_DIR / f"{PROJECT_NAME}-项目完整报告.docx"
     combined.save(output)
     print(f"built {output.name}")
+
+
+def update_toc_fields(paths):
+    """Refresh TOC/page fields via Word COM so deliverables are not left with placeholders."""
+    import subprocess
+    import time
+
+    try:
+        import pythoncom
+        import win32com.client
+    except Exception as exc:
+        print("skip TOC update (pywin32 unavailable):", exc)
+        return
+
+    def kill():
+        for name in ("WINWORD.EXE",):
+            subprocess.run(["taskkill", "/F", "/IM", name], capture_output=True)
+        time.sleep(1)
+
+    for path in paths:
+        kill()
+        pythoncom.CoInitialize()
+        word = win32com.client.DispatchEx("Word.Application")
+        word.Visible = False
+        doc = None
+        try:
+            try:
+                word.DisplayAlerts = 0
+            except Exception:
+                pass
+            doc = word.Documents.Open(str(path.resolve()))
+            try:
+                doc.Fields.Update()
+            except Exception:
+                pass
+            for i in range(1, doc.TablesOfContents.Count + 1):
+                toc = doc.TablesOfContents(i)
+                toc.Update()
+                try:
+                    toc.UpdatePageNumbers()
+                except Exception:
+                    pass
+            try:
+                doc.Repaginate()
+            except Exception:
+                pass
+            doc.Save()
+            print("updated fields", path.name)
+        finally:
+            try:
+                if doc is not None:
+                    doc.Close(False)
+            except Exception:
+                pass
+            try:
+                word.Quit()
+            except Exception:
+                pass
+            pythoncom.CoUninitialize()
+            kill()
 
 
 if __name__ == "__main__":

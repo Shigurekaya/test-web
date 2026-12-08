@@ -5,11 +5,7 @@
   <div>
     <h1 class="h3 page-title mb-1">站内问答</h1>
     <div class="text-muted small">
-      {% if llm_enabled %}
-      已配置外部大模型：命中片段后会调用模型组织回答；仍只使用你有权访问的文档。
-      {% else %}
-      当前为本地模式：对问题分词，在权限内的知识片段里打分取 Top-K，再拼成带来源的摘要回答（不调用外部 API）。
-      {% endif %}
+      当前为本地检索模式：对问题分词，在权限内的知识片段里打分取 Top-K，再拼成带来源的摘要回答（不调用任何外部模型 API）。
     </div>
   </div>
   <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('graph.view') }}">对照关系图</a>

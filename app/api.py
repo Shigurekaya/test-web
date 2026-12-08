@@ -653,7 +653,6 @@ def qa_page():
         {
             "suggestions": suggestions_for(current_user),
             "quick_questions": quick_questions_for(current_user),
-            "llm_enabled": bool(current_app.config.get("OPENAI_API_KEY")),
             "history": [_qa_payload(item) for item in history],
         }
     )

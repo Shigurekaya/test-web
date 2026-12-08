@@ -25,7 +25,7 @@ def build_app():
     os.environ["DATABASE_URL"] = f"sqlite:///{(temp_dir / 'ui.db').as_posix()}"
     os.environ["SECRET_KEY"] = "ui-screenshot-secret"
     os.environ["AUTO_SEED"] = "1"
-    os.environ["OPENAI_API_KEY"] = ""
+    # 截图使用独立临时库；问答固定为本地检索模式，不涉及任何外部模型
     from app import create_app
 
     application = create_app()

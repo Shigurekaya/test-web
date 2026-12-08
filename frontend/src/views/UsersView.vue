@@ -32,7 +32,7 @@ onMounted(load)
     <PageHeader
       eyebrow="IDENTITY & ACCESS"
       title="用户管理"
-      description="查看系统账号、角色、部门和文档贡献情况。当前版本用于课程演示，账号由种子数据维护。"
+      description="查看系统账号、角色、部门和文档贡献情况。当前版本用于本地演示，账号由种子数据维护。"
     >
       <template #actions>
         <button class="button button--ghost" @click="load"><AppIcon name="refresh" :size="16" /> 刷新</button>

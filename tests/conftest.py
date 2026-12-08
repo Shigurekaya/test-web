@@ -19,7 +19,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 os.environ.setdefault("SECRET_KEY", "kb-wealth-testing-secret")
-os.environ.pop("OPENAI_API_KEY", None)
+# 本版本不接入大模型，也不读取任何模型密钥；测试环境无需清理相关变量。
 
 from app import create_app  # noqa: E402
 from app.config import TestingConfig  # noqa: E402

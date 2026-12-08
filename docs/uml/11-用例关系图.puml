@@ -22,7 +22,6 @@ rectangle "用户目标与共享行为" {
   usecase "UC-KG-01\n浏览知识图谱" as ViewGraph
   usecase "UC-QA-01\n提交智能问答" as AskQA
 
-  usecase "UC-QA-EXT-01\n使用大模型增强回答" as LLMExtension
   usecase "UC-SEC-01\n校验文档访问权限" as PermissionCheck
   usecase "UC-IDX-01\n同步检索索引与图谱" as SyncIndex
 }
@@ -42,12 +41,5 @@ ViewDoc ..> PermissionCheck : <<include>>
 Favorite ..> PermissionCheck : <<include>>
 ViewGraph ..> PermissionCheck : <<include>>
 MaintainDoc ..> SyncIndex : <<include>>
-LLMExtension .> AskQA : <<extend>>
-
-note right of LLMExtension
-  扩展点：已配置 OpenAI 兼容接口，
-  且外部模型调用成功。
-  失败时回到本地摘要基本流。
-end note
 
 @enduml

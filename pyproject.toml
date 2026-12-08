@@ -1,7 +1,7 @@
 [project]
 name = "kb-wealth"
 version = "2.0.0"
-description = "智慧企业知识财富库系统 —— 企业知识管理 Web 应用（课程大作业）"
+description = "智慧企业知识财富库系统 —— 企业知识管理 Web 应用（完整软件项目）"
 requires-python = ">=3.11"
 dependencies = [
     "Flask==3.0.3",

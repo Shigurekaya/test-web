@@ -729,7 +729,6 @@
       return json(200, {
         suggestions: clone(seedData.qaSuggestions),
         quick_questions: suggestedQuestions(user).slice(0, 4),
-        llm_enabled: false,
         history: userQa(user).slice().sort((a, b) => dateValue(b.created_at) - dateValue(a.created_at)).slice(0, 20).map((item) => qaPayload(item))
       })
     }

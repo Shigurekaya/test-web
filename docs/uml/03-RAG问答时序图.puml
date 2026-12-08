@@ -18,10 +18,10 @@ ACL --> RAG : 可访问 doc_ids
 RAG -> DB : 加载 knowledge_chunks
 DB --> RAG : chunks
 RAG -> RAG : 分词打分 Top-K
-alt 已配置 API Key
-  RAG -> RAG : call_llm_answer(hits)
-else 本地模式
+alt 有可访问片段
   RAG -> RAG : build_local_answer(hits)
+else 无命中
+  RAG -> RAG : 生成依据不足说明
 end
 RAG -> DB : 保存 qa_history
 RAG --> QA : answer + hits

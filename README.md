@@ -7,7 +7,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-136%20passed-brightgreen)
 
-V2.0 课程大作业。一个采用前后端分离架构的企业知识管理 Web 应用，覆盖需求分析、系统设计、编码实现、自动化测试、UML 建模、项目管理和最终文档交付。
+V2.0 完整软件项目。一个采用前后端分离架构的企业知识管理 Web 应用，覆盖需求分析、系统设计、编码实现、自动化测试、UML 建模、项目管理和最终文档交付。
 
 **在线演示：[lkaya.com](https://lkaya.com/)**（Cloudflare Pages 静态演示，使用浏览器内 Mock 数据）
 
@@ -21,11 +21,10 @@ V2.0 课程大作业。一个采用前后端分离架构的企业知识管理 We
 
 | 交付物 | 入口 |
 |---|---|
-| 完整 Word 报告 | [智慧企业知识财富库系统-课程大作业完整报告.docx](./deliverables/智慧企业知识财富库系统-课程大作业完整报告.docx) |
-| 完整 PDF 报告 | [智慧企业知识财富库系统-课程大作业完整报告.pdf](./deliverables/pdf/智慧企业知识财富库系统-课程大作业完整报告.pdf) |
-| 完整提交包 | [智慧企业知识财富库系统-课程大作业完整提交包.zip](./deliverables/智慧企业知识财富库系统-课程大作业完整提交包.zip) |
+| 完整 Word 报告 | [智慧企业知识财富库系统-项目完整报告.docx](./deliverables/智慧企业知识财富库系统-项目完整报告.docx) |
+| 完整提交包 | [智慧企业知识财富库系统-项目完整提交包.zip](./deliverables/智慧企业知识财富库系统-项目完整提交包.zip) |
 | 提交与运行说明 | [00-提交说明.md](./00-提交说明.md) |
-| 个人分工、开发计划与测试计划 | [09-个人分工、开发计划与测试计划.docx](./deliverables/09-个人分工、开发计划与测试计划.docx) |
+| 任务范围、开发计划与测试计划 | [09-个人分工、开发计划与测试计划.docx](./deliverables/09-个人分工、开发计划与测试计划.docx) |
 | 最终提交清单与自查表 | [10-最终提交清单与自查表.docx](./deliverables/10-最终提交清单与自查表.docx) |
 | 项目汇报 PPT | [项目汇报 PPT](./deliverables/项目汇报PPT.pptx) |
 | 实现说明 | [实现说明](./docs/guides/实现说明.md) |
@@ -42,7 +41,7 @@ V2.0 课程大作业。一个采用前后端分离架构的企业知识管理 We
 | 知识文档 | 新建、编辑、删除、分类、标签、版本、发布状态、收藏 |
 | 文档权限 | 公开/内部/机密三级密级，机密文档仅同部门或作者可访问 |
 | 检索 | 关键词、标题、摘要、正文与标签检索 |
-| 智能问答 | 权限内 RAG 检索、来源片段展示、可选 OpenAI 兼容大模型、失败回退本地摘要 |
+| 智能问答 | 权限内检索、来源片段展示、本地摘要回答（不接入大模型，无外部调用） |
 | 知识图谱 | 文档—部门—分类—关键词关系图、管理员节点与关系维护 |
 | 审计 | 登录、登录失败、退出、查看/创建/编辑/删除文档、问答记录 |
 | 管理 | 用户列表、分类维护、审计日志服务端筛选与分页、健康检查 |
@@ -107,29 +106,29 @@ npm run dev
 
 ```text
 大作业/
-├── .github/                      CI 与 Dependabot 配置
+├── .github/ CI 与 Dependabot 配置
 ├── app/
-│   ├── api.py                    REST API
-│   ├── spa.py                    Vue 生产构建托管
-│   ├── blueprints/               兼容的 Jinja 页面路由
-│   ├── services/                 RAG 与知识图谱服务
-│   ├── models.py                 SQLAlchemy 数据模型
-│   ├── seed.py                   演示数据
-│   └── templates/                兼容页面
+│ ├── api.py REST API
+│ ├── spa.py Vue 生产构建托管
+│ ├── blueprints/ 兼容的 Jinja 页面路由
+│ ├── services/ RAG 与知识图谱服务
+│ ├── models.py SQLAlchemy 数据模型
+│ ├── seed.py 演示数据
+│ └── templates/ 兼容页面
 ├── frontend/
-│   ├── src/                      Vue 源码
-│   └── dist/                     已构建生产文件
-├── lkaya-pages/                  Cloudflare Pages 静态演示
-├── tests/                        pytest 自动化测试
+│ ├── src/ Vue 源码
+│ └── dist/ 已构建生产文件
+├── lkaya-pages/ Cloudflare Pages 静态演示
+├── tests/ pytest 自动化测试
 ├── docs/
-│   ├── short/                    精简需求、设计与开发计划
-│   ├── course/                   课程作业正式文档
-│   ├── guides/                   提交说明与实现说明
-│   ├── screenshots/              页面截图
-│   ├── uml/                      PlantUML 源文件与渲染图
-│   └── 用例描述/                 详细用例说明
-├── deliverables/                 Word、PDF、验收记录与完整提交包
-├── scripts/                      UML、文档生成与导出一致性脚本
+│ ├── short/ 精简需求、设计与开发计划
+│ ├── course/ 项目正式文档
+│ ├── guides/ 提交说明与实现说明
+│ ├── screenshots/ 页面截图
+│ ├── uml/ PlantUML 源文件与图
+│ └── 用例描述/ 详细用例说明
+├── deliverables/ Word、PDF、验收记录与完整提交包
+├── scripts/ UML、文档生成与导出一致性脚本
 ├── run.py
 ├── start.ps1 / stop.ps1
 ├── 00-提交说明.md
@@ -151,7 +150,7 @@ npm run dev
 - 管理员/员工权限矩阵；
 - 公开/内部/机密文档访问隔离；
 - 文档 CRUD、收藏、检索、知识切分与图谱同步；
-- RAG 打分、来源合并、权限过滤与大模型失败降级；
+- RAG 打分、来源合并、权限过滤与无命中时的诚实回退；
 - 图谱数据范围、审计日志分页和筛选；
 - Flask REST API 契约；
 - 全新数据库自动建表与演示数据初始化；
@@ -185,9 +184,9 @@ GitHub Actions 会同时执行 Ruff 检查与格式校验、136 条 pytest、前
 
 完整接口说明见 `docs/course/08-REST-API接口设计说明书.md`。
 
-## 7. UML 与课程文档
+## 7. UML 与项目文档
 
-UML 源文件位于 `docs/uml/`，已渲染 PNG/SVG 到 `docs/uml/rendered/`。完整用例模型位于 `docs/用例描述/00-用例模型总览.md`，包含 17 个用户目标用例以及 `include`、`extend` 和参与者泛化关系。课程正式文档位于 `docs/course/`，包括：
+UML 源文件位于 `docs/uml/`，已渲染 PNG/SVG 到 `docs/uml/rendered/`。完整用例模型位于 `docs/用例描述/00-用例模型总览.md`，包含 17 个用户目标用例以及 `include`、`extend` 和参与者泛化关系。正式交付文档位于 `docs/course/`，包括：
 
 1. 项目开发计划
 2. 软件需求规格说明书
@@ -221,15 +220,16 @@ cd ..
 |------|------|------|
 | `SECRET_KEY` | 开发默认值 | 会话签名密钥，生产必须修改 |
 | `DATABASE_URL` | `sqlite:///instance/knowledge.db` | 数据库连接 |
-| `OPENAI_API_KEY` | 空 | 配置后启用大模型回答 |
-| `OPENAI_BASE_URL` / `OPENAI_MODEL` | OpenAI 默认 | OpenAI 兼容接口 |
-| `CHUNK_SIZE` / `CHUNK_OVERLAP` / `TOP_K` | 400 / 50 / 5 | RAG 参数 |
+| `CHUNK_SIZE` / `CHUNK_OVERLAP` / `TOP_K` | 400 / 50 / 5 | 检索切分与 Top-K 参数 |
 | `LOGIN_MAX_ATTEMPTS` / `LOGIN_WINDOW_SECONDS` | 8 / 300 | 登录限流 |
 | `AUTO_SEED` | 1 | 是否自动写入演示数据 |
 
+> 本版本没有任何模型密钥或模型接口配置项，也不存在可启用的大模型开关。
+
 ## 9. 说明
 
-- 演示制度、账号和业务数据均为课程作业虚构内容。
-- 未配置大模型密钥时，问答使用可解释的本地检索摘要，不会伪装成大模型生成。
-- 登录限流为进程内实现，适用于单机课程演示；多进程部署需改用共享存储。
+- 演示制度、账号和业务数据均为演示用虚构内容。
+- 问答固定为本地检索摘要：只对权限内片段打分拼接，并列出来源，不调用任何外部模型 API。
+- 问答实现位于 `app/services/rag.py` 的 `build_answer()`，固定返回本地检索摘要。
+- 登录限流为进程内实现，适用于单机本地演示；多进程部署需改用共享存储。
 - 原 Flask/Jinja 页面保留在 `/dashboard`、`/knowledge`、`/qa` 等旧路径，作为兼容层。

@@ -213,7 +213,10 @@ def test_qa_history_is_deduplicated(admin_client, app):
     assert len(matches) == 1
 
 
-def test_testing_config_disables_external_ai(app):
-    assert app.config["OPENAI_API_KEY"] == ""
-    assert app.config["OPENAI_BASE_URL"] == ""
-    assert app.config["OPENAI_MODEL"] == ""
+def test_no_external_model_is_configured(app, admin_client):
+    """本版本不接入大模型：配置里不应残留任何模型密钥/端点，问答接口也不再暴露开关。"""
+    assert [key for key in app.config if "OPENAI" in key.upper()] == []
+
+    payload = admin_client.get("/api/qa").get_json()
+    assert "llm_enabled" not in payload
+    assert payload["history"] is not None

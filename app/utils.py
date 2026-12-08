@@ -55,8 +55,8 @@ ROLE_LABELS = {
 }
 
 MODE_LABELS = {
+    # 本版本只有本地检索一种回答模式；此处保留映射结构，便于后续扩展时直接追加
     "local": "本地检索",
-    "llm": "大模型生成",
 }
 
 ACTION_LABELS = {

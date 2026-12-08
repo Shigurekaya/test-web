@@ -41,3 +41,11 @@ docs/short/*.rar
 docs/short/*.exe
 .uv-cache/
 uv.toml
+
+# 大体积打包产物不入库
+deliverables/*.zip
+
+# PyInstaller 构建产物
+*.spec
+build/
+dist/

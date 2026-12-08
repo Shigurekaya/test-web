@@ -130,7 +130,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleSearchShortcut
             <AppIcon name="logout" :size="18" />
           </button>
         </div>
-        <p class="version">V{{ session.store.meta?.version }} · 课程大作业</p>
+        <p class="version">V{{ session.store.meta?.version }} · 项目交付版</p>
       </div>
     </aside>
 

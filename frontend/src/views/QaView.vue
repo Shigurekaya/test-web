@@ -128,9 +128,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
       description="先按账号权限裁剪文档，再检索相关知识片段；每条回答附带可核对来源。"
     >
       <template #actions>
-        <span class="capability-pill" :class="{ 'capability-pill--live': pageData?.llm_enabled }">
+        <span class="capability-pill">
           <AppIcon name="spark" :size="15" />
-          {{ pageData?.llm_enabled ? '大模型增强已启用' : '本地检索摘要模式' }}
+          本地检索摘要模式
         </span>
         <button class="button button--ghost" @click="newConversation">
           <AppIcon name="plus" :size="16" /> 新对话
@@ -242,7 +242,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
             <li><b>02</b><span>分词检索并计算片段相关度</span></li>
             <li><b>03</b><span>合并文档来源，生成带依据的回答</span></li>
           </ol>
-          <p class="qa-guide__note">未配置大模型密钥时，系统使用可解释的本地检索摘要，不会伪装成 AI 生成。</p>
+          <p class="qa-guide__note">本版本不接入大模型：回答由本地检索与摘要拼接生成，每条结论都可在来源文档里核对。</p>
         </section>
       </aside>
     </div>

@@ -1,11 +1,19 @@
 """配置类：默认 / 测试 / 生产三套，敏感项一律走环境变量。"""
 
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+# 打包成单文件 exe 后，源码目录位于只读临时目录，数据目录改放到 exe 同级
+BASE_DIR = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent.parent
+)
+(BASE_DIR / "instance").mkdir(parents=True, exist_ok=True)
+(BASE_DIR / "uploads").mkdir(parents=True, exist_ok=True)
 load_dotenv(BASE_DIR / ".env")
 
 
@@ -24,11 +32,8 @@ class Config:
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB
     ALLOWED_EXTENSIONS = {"txt", "md", "pdf", "docx"}
 
-    # 可选 LLM（OpenAI 兼容协议）；留空则使用本地检索摘要模式
-    OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
-    OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
-    OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
-    OPENAI_TIMEOUT = int(os.environ.get("OPENAI_TIMEOUT", "30"))
+    # 本版本不接入任何大模型，也不读取任何模型密钥；
+    # 问答固定走本地检索与摘要拼接，不发起外部请求。
 
     # RAG 切分与检索
     CHUNK_SIZE = int(os.environ.get("CHUNK_SIZE", "400"))
@@ -58,9 +63,6 @@ class TestingConfig(Config):
 
     TESTING = True
     SECRET_KEY = "kb-wealth-testing-secret"
-    OPENAI_API_KEY = ""
-    OPENAI_BASE_URL = ""
-    OPENAI_MODEL = ""
     SQLALCHEMY_DATABASE_URI = "sqlite://"  # 内存库，进程退出即消失
     WTF_CSRF_ENABLED = False
     AUTO_SEED = True

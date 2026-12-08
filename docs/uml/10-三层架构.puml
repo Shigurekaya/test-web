@@ -14,7 +14,7 @@ rectangle "业务处理层 Business" {
 rectangle "基础服务层 Infrastructure" {
   card "ORM / SQLite"
   card "会话与密码哈希"
-  card "可选 LLM API"
+  card "本地检索摘要"
   card "启停与日志"
 }
 

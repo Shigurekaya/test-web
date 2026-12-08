@@ -71,7 +71,7 @@ async function submit() {
     <section class="login-panel">
       <div class="login-panel__inner">
         <div class="login-panel__head">
-          <p class="eyebrow">Course Project · V{{ session.store.meta?.version || '2.0' }}</p>
+          <p class="eyebrow">Project Delivery · V{{ session.store.meta?.version || '2.0' }}</p>
           <h2>进入知识工作台</h2>
           <p>选择演示账号，体验不同部门与角色的权限边界。</p>
         </div>
@@ -139,7 +139,7 @@ async function submit() {
 
         <p class="login-note">
           <AppIcon name="info" :size="15" />
-          演示数据均为课程作业虚构内容，不包含真实企业资料。
+          演示数据均为项目虚构内容，不包含真实企业资料。
         </p>
       </div>
     </section>

@@ -13,7 +13,6 @@ skinparam usecase {
 actor "匿名访问者" as Guest
 actor "普通员工" as Employee
 actor "管理员" as Admin
-actor "大模型服务\n（可选外部系统）" as LLM
 Admin --|> Employee
 
 rectangle "智慧企业知识财富库系统 V2.0\n核心业务用例" {
@@ -55,7 +54,6 @@ Employee --> AskQA
 Employee --> QAHistory
 Employee --> ViewGraph
 Employee --> About
-LLM --> AskQA : 可选支持
 
 note right of Admin
   管理员继承普通员工的全部用例。
